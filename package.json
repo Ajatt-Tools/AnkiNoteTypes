@@ -1,0 +1,22 @@
+{
+    "private": true,
+    "type": "module",
+    "engines": {
+        "node": ">=26",
+        "pnpm": ">=11"
+    },
+    "scripts": {
+        "test": "pnpm run test:ts && pnpm run test:unit",
+        "test:ts": "tsc --noEmit -p tsconfig.json",
+        "test:unit": "vitest run",
+        "format": "bash scripts/format.sh"
+    },
+    "devDependencies": {
+        "@types/jsdom": "30.0.0",
+        "@types/node": "26.4.0",
+        "jsdom": "30.0.1",
+        "prettier": "^3.9.6",
+        "typescript": "7.0.2",
+        "vitest": "4.1.11"
+    }
+}
