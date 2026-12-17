@@ -22,6 +22,8 @@ I use [this Anki add-on](https://tatsumoto.neocities.org/blog/anki-japanese-supp
 
 On both sides, the first number in `VocabPitchNum` colors bold target words:
 blue for 平板, red for 頭高, orange for 中高, and green for 尾高.
+To distinguish 中高 from 尾高, the template counts morae in `VocabFurigana`.
+For example, チェック has three morae: チェ, ッ, and ク.
 The template skips each bold word that contains or sits inside an AJT Japanese `ajt__word_info` span.
 If `VocabPitchNum` is empty, the template uses the default bold color for plain targets.
 

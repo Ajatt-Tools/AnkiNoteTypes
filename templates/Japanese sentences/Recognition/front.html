@@ -323,19 +323,26 @@ Wed Apr 30 11:17:13 AM UTC 2025
             }
         }
 
+        function count_moras(reading) {
+            // Normalize half-width katakana and decomposed voiced kana before grouping sounds.
+            // https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String/normalize
+            // ティ and キャ each take one beat. Small っ and the long vowel mark each take their own.
+            const moras = reading.normalize("NFKC").match(/.[°\u309a]?[ァィゥェォャュョぁぃぅぇぉゃゅょ]?/gu);
+            return moras?.length ?? 0;
+        }
+
         /** Odaka falls on the last mora of the reading. */
         function is_odaka(pitch_number) {
-            const moras = document
+            const reading = document
                 .getElementById("kanaword_hidden")
                 .textContent.replace(/[（(＜].*[＞)）]/, "") // Ignore optional endings like (する).
-                .replace(/[ャュョゃゅょ]/g, "") // Small っ counts as a mora, but ゃゅょ join the preceding kana.
                 .trim();
             const kanji = document.getElementById("vocab_kanji_hidden").textContent.trim();
             // Exclude the な of a な-adjective, but keep the final mora of words like 女.
             if (kanji.endsWith("な")) {
-                return moras.replace(/な$/, "").length === pitch_number;
+                return count_moras(reading.replace(/な$/, "")) === pitch_number;
             }
-            return moras.length === pitch_number;
+            return count_moras(reading) === pitch_number;
         }
 
         /** Map the pitch accent to the target word's color. */

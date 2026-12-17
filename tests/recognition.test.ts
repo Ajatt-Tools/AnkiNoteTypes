@@ -10,10 +10,10 @@ const front = readFileSync(new URL("front.html", directory), "utf8");
 const back = readFileSync(new URL("back.html", directory), "utf8").replace("{{FrontSide}}", front);
 
 /** Supply the rendered sentence fragments and pitch fields used by the card script. */
-function fillFields(template: string, pitch: string): string {
+function fillFields(template: string, pitch: string, reading: string): string {
     return template
         .replace("{{VocabPitchNum}}", pitch)
-        .replace("{{kana:VocabFurigana}}", "わしつ")
+        .replace("{{kana:VocabFurigana}}", reading)
         .replace("{{VocabKanji}}", "和室")
         .replace("{{edit:furigana:SentKanji}}", "私は<b>和室</b>が好きです。")
         .replace(
@@ -25,8 +25,8 @@ function fillFields(template: string, pitch: string): string {
 }
 
 /** Run the template's own script in an isolated window. */
-async function renderCard(side: "front" | "back", pitch: string): Promise<Document> {
-    const html = fillFields(side === "front" ? front : back, pitch);
+async function renderCard(side: "front" | "back", pitch: string, reading = "わしつ"): Promise<Document> {
+    const html = fillFields(side === "front" ? front : back, pitch, reading);
     // https://github.com/jsdom/jsdom/blob/9ee247c02ae693a29eff4ecd1f610b313d62790b/README.md#L99-L112
     const { window } = new JSDOM(html, { runScripts: "outside-only", virtualConsole: new VirtualConsole() });
     onTestFinished(() => window.close());
@@ -50,6 +50,23 @@ describe("Recognition pitch coloring", () => {
     ])("colors a plain front target for pitch '%s'", async (pitch, expected) => {
         const document = await renderCard("front", pitch);
         expect(document.querySelector<HTMLElement>("#tsc b")?.style.color).toBe(expected);
+    });
+
+    // Supply a final-mora pitch to isolate counting from a word's usual dictionary accent.
+    test.each([
+        ["ティー", 2],
+        ["ファイル", 3],
+        ["チェック", 3],
+        ["ヴァイオリン", 5],
+        ["がっこう", 4],
+        ["きょう", 2],
+        ["ﾃｨｰ", 2],
+        ["か\u3099っこう", 4],
+        ["シタカ\u309aウ", 4],
+        ["シタカ°ウ", 4],
+    ])("recognizes the last mora of %s at position %i", async (reading, position) => {
+        const document = await renderCard("front", String(position), reading);
+        expect(document.querySelector<HTMLElement>("#tsc b")?.style.color).toBe("green");
     });
 
     test("skips both AJT nesting orders while coloring adjacent plain ruby on the back", async () => {
