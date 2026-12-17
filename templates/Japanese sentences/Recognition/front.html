@@ -331,8 +331,8 @@ Wed Apr 30 11:17:13 AM UTC 2025
             return moras?.length ?? 0;
         }
 
-        /** Odaka falls on the last mora of the reading. */
-        function is_odaka(pitch_number) {
+        /** Return the target's mora count, or zero when the reading is missing. */
+        function count_target_moras() {
             const reading = document
                 .getElementById("kanaword_hidden")
                 .textContent.replace(/[（(＜].*[＞)）]/, "") // Ignore optional endings like (する).
@@ -340,12 +340,12 @@ Wed Apr 30 11:17:13 AM UTC 2025
             const kanji = document.getElementById("vocab_kanji_hidden").textContent.trim();
             // Exclude the な of a な-adjective, but keep the final mora of words like 女.
             if (kanji.endsWith("な")) {
-                return count_moras(reading.replace(/な$/, "")) === pitch_number;
+                return count_moras(reading.replace(/な$/, ""));
             }
-            return count_moras(reading) === pitch_number;
+            return count_moras(reading);
         }
 
-        /** Map the pitch accent to the target word's color. */
+        /** Return the pitch color, or null if the reading can't support that accent. */
         function get_pitch_color(pitch_number) {
             if (pitch_number === 0) {
                 return "#3366CC"; // 平板
@@ -353,7 +353,12 @@ Wed Apr 30 11:17:13 AM UTC 2025
             if (pitch_number === 1) {
                 return "red"; // 頭高
             }
-            if (is_odaka(pitch_number)) {
+            // Without a reading, we can't tell a middle accent from a final one.
+            const mora_count = count_target_moras();
+            if (pitch_number > mora_count) {
+                return null;
+            }
+            if (pitch_number === mora_count) {
                 return "green"; // 尾高
             }
             return "#eb8500"; // 中高
@@ -376,6 +381,9 @@ Wed Apr 30 11:17:13 AM UTC 2025
                 return;
             }
             const color = get_pitch_color(pitch);
+            if (color === null) {
+                return;
+            }
             const annotation = "span.ajt__word_info";
             for (const word of document.querySelectorAll(".jpsentence b, .jpsentence strong")) {
                 // Bolding before or after annotation can put the span inside or outside the bold tag.

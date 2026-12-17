@@ -60,6 +60,20 @@ describe("Recognition pitch coloring", () => {
         expect(document.querySelector<HTMLElement>("#tsc b")?.style.color).toBe(expected);
     });
 
+    test.each([
+        ["", "0", "rgb(51, 102, 204)"],
+        ["", "1", "red"],
+        ["", "2", ""],
+        ["   ", "2", ""],
+        ["わしつ", "4", ""],
+        ["わしつ", "99", ""],
+        ["ティー", "3", ""],
+        ["チェック（する）", "4", ""],
+    ])("handles reading '%s' with pitch %s", async (reading, pitch, expected) => {
+        const document = await renderCard("front", pitch, reading);
+        expect(document.querySelector<HTMLElement>("#tsc b")?.style.color).toBe(expected);
+    });
+
     // Supply a final-mora pitch to isolate counting from a word's usual dictionary accent.
     test.each([
         ["ティー", 2],

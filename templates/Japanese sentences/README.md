@@ -24,6 +24,8 @@ On both sides, the first standalone nonnegative integer in `VocabPitchNum` color
 blue for 平板, red for 頭高, orange for 中高, and green for 尾高.
 To distinguish 中高 from 尾高, the template counts morae in `VocabFurigana`.
 For example, チェック has three morae: チェ, ッ, and ク.
+If the pitch number exceeds the mora count, the target keeps its default color.
+Without a reading, only `0` (平板) and `1` (頭高) trigger coloring.
 The template skips each bold word that contains or sits inside an AJT Japanese `ajt__word_info` span.
 If `VocabPitchNum` is empty or contains only values like `-1`, `2.5`, or `abc2`,
 plain targets keep the default bold color.
