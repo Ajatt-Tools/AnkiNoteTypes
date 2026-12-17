@@ -20,12 +20,13 @@ On the back you can put the definitions and pronunciations of the target word, a
 The note type also contains a separate field for Japanese pitch accent pattern.
 I use [this Anki add-on](https://tatsumoto.neocities.org/blog/anki-japanese-support) to generate pitch accents.
 
-On both sides, the first number in `VocabPitchNum` colors bold target words:
+On both sides, the first standalone nonnegative integer in `VocabPitchNum` colors bold target words:
 blue for 平板, red for 頭高, orange for 中高, and green for 尾高.
 To distinguish 中高 from 尾高, the template counts morae in `VocabFurigana`.
 For example, チェック has three morae: チェ, ッ, and ク.
 The template skips each bold word that contains or sits inside an AJT Japanese `ajt__word_info` span.
-If `VocabPitchNum` is empty, the template uses the default bold color for plain targets.
+If `VocabPitchNum` is empty or contains only values like `-1`, `2.5`, or `abc2`,
+plain targets keep the default bold color.
 
 The `Image` field will be shown on the front
 if a card has `imageonfront` tag.

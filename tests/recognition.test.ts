@@ -43,10 +43,18 @@ describe("Recognition pitch coloring", () => {
     test.each([
         ["[0]", "rgb(51, 102, 204)"],
         ["1, 0", "red"],
+        ["[1, 0]", "red"],
+        ["2.", "rgb(235, 133, 0)"],
         ["2", "rgb(235, 133, 0)"],
         ["3", "green"],
         ["", ""],
         ["?", ""],
+        ["abc2", ""],
+        ["2abc", ""],
+        ["-1", ""],
+        ["-12", ""],
+        ["2.5", ""],
+        ["-2.5", ""],
     ])("colors a plain front target for pitch '%s'", async (pitch, expected) => {
         const document = await renderCard("front", pitch);
         expect(document.querySelector<HTMLElement>("#tsc b")?.style.color).toBe(expected);

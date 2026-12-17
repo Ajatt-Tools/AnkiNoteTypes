@@ -359,14 +359,23 @@ Wed Apr 30 11:17:13 AM UTC 2025
             return "#eb8500"; // 中高
         }
 
+        /** Return the first standalone pitch number, or null if none is present. */
+        function parse_pitch_number(text) {
+            // Skip negative numbers and both parts of decimals like 2.5.
+            const match = text.match(/(?<!-|\d\.)\b\d+\b(?!\.\d)/);
+            if (!match) {
+                return null;
+            }
+            return Number(match[0]);
+        }
+
         /** Color only bold targets that AJT Japanese hasn't annotated. */
         function paint_target_words() {
-            // Use the first pitch number when the field lists multiple pronunciations.
-            const pitch = document.getElementById("pitchnum_hidden").textContent.match(/\d+/);
-            if (!pitch) {
+            const pitch = parse_pitch_number(document.getElementById("pitchnum_hidden").textContent);
+            if (pitch === null) {
                 return;
             }
-            const color = get_pitch_color(Number(pitch[0]));
+            const color = get_pitch_color(pitch);
             const annotation = "span.ajt__word_info";
             for (const word of document.querySelectorAll(".jpsentence b, .jpsentence strong")) {
                 // Bolding before or after annotation can put the span inside or outside the bold tag.
