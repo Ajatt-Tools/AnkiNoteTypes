@@ -328,6 +328,54 @@ Wed Apr 30 11:17:13 AM UTC 2025
             }
         }
 
+        /** Odaka falls on the last mora of the reading. */
+        function is_odaka(pitch_number) {
+            const moras = document
+                .getElementById("kanaword_hidden")
+                .textContent.replace(/[（(＜].*[＞)）]/, "") // Ignore optional endings like (する).
+                .replace(/[ャュョゃゅょ]/g, "") // Small っ counts as a mora, but ゃゅょ join the preceding kana.
+                .trim();
+            const kanji = document.getElementById("vocab_kanji_hidden").textContent.trim();
+            // Exclude the な of a な-adjective, but keep the final mora of words like 女.
+            if (kanji.endsWith("な")) {
+                return moras.replace(/な$/, "").length === pitch_number;
+            }
+            return moras.length === pitch_number;
+        }
+
+        /** Map the pitch accent to the target word's color. */
+        function get_pitch_color(pitch_number) {
+            if (pitch_number === 0) {
+                return "#3366CC"; // 平板
+            }
+            if (pitch_number === 1) {
+                return "red"; // 頭高
+            }
+            if (is_odaka(pitch_number)) {
+                return "green"; // 尾高
+            }
+            return "#eb8500"; // 中高
+        }
+
+        /** Color only bold targets that AJT Japanese hasn't annotated. */
+        function paint_target_words() {
+            // Use the first pitch number when the field lists multiple pronunciations.
+            const pitch = document.getElementById("pitchnum_hidden").textContent.match(/\d+/);
+            if (!pitch) {
+                return;
+            }
+            const color = get_pitch_color(Number(pitch[0]));
+            const annotation = "span.ajt__word_info";
+            for (const word of document.querySelectorAll(".jpsentence b, .jpsentence strong")) {
+                // Bolding before or after annotation can put the span inside or outside the bold tag.
+                // https://developer.mozilla.org/en-US/docs/Web/API/Element/closest
+                if (word.querySelector(annotation) || word.closest(annotation)) {
+                    continue;
+                }
+                word.style.color = color;
+            }
+        }
+
         function remove_pitch_brackets() {
             /* VocabPitchNum has id "pitchnum"
                Sometimes the pitch number is added in brackets (by Rikaitan).
@@ -364,6 +412,7 @@ Wed Apr 30 11:17:13 AM UTC 2025
             const isBack = is_back_revealed();
 
             /* Functions that run on both front and back. */
+            paint_target_words();
             separate_tags_list();
             hide_images_details_on_mobile();
             listen_to_key("KeyX", click_all_hints); // Press "x" to reveal all hints.
