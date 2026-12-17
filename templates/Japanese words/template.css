@@ -2,21 +2,37 @@
 
 @font-face {
     font-family: "KanjiStrokeOrders";
-    src: local("KanjiStrokeOrders"), url("_kso.woff2") format("woff2");
+    src:
+        local("KanjiStrokeOrders"),
+        url("_kso.woff2") format("woff2");
 }
 
 @font-face {
     font-family: "Local Mincho";
-    src: local("Yu Mincho"), local("游明朝"), local("Noto Serif CJK JP"), local("IPAexMincho"), local("IPAex明朝"),
-        local("IPAMincho"), local("IPA明朝"), local("IPAPMincho"), local("IPA P明朝"), local("TakaoExMincho"),
-        local("TakaoEx明朝"), url("_yumin.woff2") format("woff2");
+    src:
+        local("Yu Mincho"),
+        local("游明朝"),
+        local("Noto Serif CJK JP"),
+        local("IPAexMincho"),
+        local("IPAex明朝"),
+        local("IPAMincho"),
+        local("IPA明朝"),
+        local("IPAPMincho"),
+        local("IPA P明朝"),
+        local("TakaoExMincho"),
+        local("TakaoEx明朝"),
+        url("_yumin.woff2") format("woff2");
     font-weight: normal;
 }
 
 @font-face {
     font-family: "Local Mincho";
-    src: local("Noto Serif CJK JP SemiBold"), local("Noto Serif CJK JP DemiLight"), local("Yu Mincho Demibold"),
-        local("游明朝 Demibold"), url("_yumindb.woff2") format("woff2");
+    src:
+        local("Noto Serif CJK JP SemiBold"),
+        local("Noto Serif CJK JP DemiLight"),
+        local("Yu Mincho Demibold"),
+        local("游明朝 Demibold"),
+        url("_yumindb.woff2") format("woff2");
     font-weight: 600;
 }
 
@@ -100,7 +116,8 @@ strong {
 
 .card,
 ruby rt {
-    font-family: "Noto Serif", "Noto Serif CJK JP", "IPAexMincho", "Yu Mincho", "Local Mincho", "Liberation Serif",
+    font-family:
+        "Noto Serif", "Noto Serif CJK JP", "IPAexMincho", "Yu Mincho", "Local Mincho", "Liberation Serif",
         "Times New Roman", Times, Georgia, Serif;
 }
 
@@ -229,8 +246,10 @@ header > div:not(:last-child) {
 
 .pitch_number,
 .tags {
-    font-family: "Noto Sans", "Droid Sans", "DejaVu Sans", "Liberation Sans", Roboto, Cantarell, "Segoe UI", Arial,
-        Meiryo, Oxygen, Ubuntu, "Helvetica Neue", Helvetica, "Noto Color Emoji", "Noto Sans CJK JP", IPAGothic, "Yu Gothic", Sans, sans-serif;
+    font-family:
+        "Noto Sans", "Droid Sans", "DejaVu Sans", "Liberation Sans", Roboto, Cantarell, "Segoe UI", Arial, Meiryo,
+        Oxygen, Ubuntu, "Helvetica Neue", Helvetica, "Noto Color Emoji", "Noto Sans CJK JP", IPAGothic, "Yu Gothic",
+        Sans, sans-serif;
     text-align: center;
     display: inline-block;
     text-transform: lowercase;

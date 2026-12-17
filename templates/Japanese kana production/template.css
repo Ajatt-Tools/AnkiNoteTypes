@@ -69,26 +69,26 @@ a.replay-button svg circle {
 /* Night Mode */
 
 .nightMode .tags {
-    background-color: #FFFFFF;
-    color: #2F2F31;
+    background-color: #ffffff;
+    color: #2f2f31;
 }
 
 .nightMode a.replay-button svg path {
-    fill: #2F2F31;
+    fill: #2f2f31;
 }
 
 .nightMode a.replay-button svg circle {
-    fill: #FFFFFF;
+    fill: #ffffff;
 }
 
 .nightMode .replaybutton span svg {
-    fill: #2F2F31;
-    background: #FFFFFF;
+    fill: #2f2f31;
+    background: #ffffff;
 }
 
 .nightMode.card {
-    color: #FFFFFF;
-    background-color: #2F2F31
+    color: #ffffff;
+    background-color: #2f2f31;
 }
 
 .nightMode a {

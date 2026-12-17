@@ -4,45 +4,42 @@ Thu Sep 15 23:27:08 2022 UTC
 -->
 
 <div class="wrap">
-<header>
-{{#Tags}}
-  <div class="tags">{{Tags}}</div>
-{{/Tags}}
-</header>
+    <header>
+        {{#Tags}}
+        <div class="tags">{{Tags}}</div>
+        {{/Tags}}
+    </header>
 
-<div id="question">
-  <div class="sent-center">
-    <div class="jpsentence" lang="ja">
+    <div id="question">
+        <div class="sent-center">
+            <div class="jpsentence" lang="ja">
+                <!--Sentence-->
+                {{furigana:SentFurigana}} {{^SentFurigana}}
+                <nokana>{{edit:SentKanji}}</nokana>
 
-<!--Sentence-->
-      {{furigana:SentFurigana}}
-{{^SentFurigana}}
-      <nokana>{{edit:SentKanji}}</nokana>
+                <!--No Sentence-->
+                {{^SentKanji}}
+                <div align="center">
+                    <b>
+                        {{furigana:VocabFurigana}} {{^VocabFurigana}}
+                        <nokana>{{edit:VocabKanji}}</nokana>
+                        {{/VocabFurigana}}</b
+                    >
+                </div>
+                {{/SentKanji}} {{/SentFurigana}}
+            </div>
 
-<!--No Sentence-->
-{{^SentKanji}}
-      <div align="center"><b>
-      {{furigana:VocabFurigana}}
-{{^VocabFurigana}}
-      <nokana>{{edit:VocabKanji}}</nokana>
-{{/VocabFurigana}}</b>
-      </div>
-{{/SentKanji}}
-{{/SentFurigana}}
+            <!--Hint-->
+            <div class="sent-center">
+                <div class="front-hint" lang="ja">{{edit:Hint}}</div>
+            </div>
+        </div>
     </div>
-
-<!--Hint-->
-  <div class="sent-center">
-    <div class="front-hint" lang="ja">
-      {{edit:Hint}}
-     </div>
-  </div>
-  </div>
 </div>
-</div> <!-- /wrap -->
+<!-- /wrap -->
 
 <script>
- /* Splits tags into separate divs */
+    /* Splits tags into separate divs */
     function splitTagDiv() {
         const header = document.querySelector("header");
         if (!header) return;
@@ -61,9 +58,9 @@ Thu Sep 15 23:27:08 2022 UTC
 
     /* Press "P" to reveal furigana for the target word */
     var P_KEY = 80;
-    document.addEventListener('keydown', (event) => {
+    document.addEventListener("keydown", event => {
         if (event.keyCode === P_KEY) {
-            for (const element of document.querySelectorAll('#question .jpsentence ruby rt')) {
+            for (const element of document.querySelectorAll("#question .jpsentence ruby rt")) {
                 element.style.visibility = "visible";
             }
         }

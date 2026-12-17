@@ -1,18 +1,22 @@
 {{#MakeProductionCard}}
 
 <div class="wrap">
-  <header>
-{{#Tags}}<div class="tags">{{Tags}}</div>{{/Tags}}
-  </header>
-{{#Image}}<div class="images">{{Image}}</div>{{/Image}}
-  <div class="sent-center">
-    <div class="jpsentence production">
-      {{furigana:SentFurigana}}
-      {{^SentFurigana}}<b>{{furigana:VocabFurigana}}</b>{{/SentFurigana}}
+    <header>
+        {{#Tags}}
+        <div class="tags">{{Tags}}</div>
+        {{/Tags}}
+    </header>
+    {{#Image}}
+    <div class="images">{{Image}}</div>
+    {{/Image}}
+    <div class="sent-center">
+        <div class="jpsentence production">
+            {{furigana:SentFurigana}} {{^SentFurigana}}<b>{{furigana:VocabFurigana}}</b>{{/SentFurigana}}
+        </div>
+        <div>{{VocabAudio}}{{SentAudio}}</div>
     </div>
-<div>{{VocabAudio}}{{SentAudio}}</div>
-  </div>
-</div> <!-- /wrap -->
+</div>
+<!-- /wrap -->
 
 <script>
     function threeDots() {
@@ -25,13 +29,12 @@
     function splitTagDiv() {
         const header = document.querySelector("header");
         if (!header) return;
-        const split = `{{Tags}}`.split(' ');
+        const split = `{{Tags}}`.split(" ");
 
         header.innerHTML = "";
 
         for (const tag of split) {
-            if (tag.length < 1)
-                continue;
+            if (tag.length < 1) continue;
             const tag_elem = document.createElement("div");
             tag_elem.className = "tags";
             tag_elem.innerHTML = tag;
@@ -39,8 +42,8 @@
         }
     }
 
-    threeDots()
-    splitTagDiv()
+    threeDots();
+    splitTagDiv();
 </script>
 
 {{/MakeProductionCard}}

@@ -40,7 +40,7 @@ Fri May  9 11:48:36 PM UTC 2025
         <div class="pronunciation" id="audio_pronunciation"></div>
         {{/VocabAudio}}
 
-        <hr>
+        <hr />
         <!-- Footer -->
         <footer>
             <a href="https://jisho.org/search/{{kanji:text:VocabKanji}}">Jisho</a
@@ -88,7 +88,7 @@ Fri May  9 11:48:36 PM UTC 2025
                 Some users have reported that the difference method does not work on Anki on Windows.
                 */
                 console.log("Set.prototype.difference() is not available.");
-                return new Set([...all_tags].filter((elem) => !excluded_tags.has(elem)));
+                return new Set([...all_tags].filter(elem => !excluded_tags.has(elem)));
             }
         }
 
@@ -98,7 +98,7 @@ Fri May  9 11:48:36 PM UTC 2025
             if (!header) {
                 return;
             }
-            const tags_split = new Set(`{{Focus}} {{Tags}}`.split(" ").filter((word) => word.length > 0));
+            const tags_split = new Set(`{{Focus}} {{Tags}}`.split(" ").filter(word => word.length > 0));
 
             header.innerHTML = "";
 

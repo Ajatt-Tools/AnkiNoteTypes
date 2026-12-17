@@ -12,19 +12,17 @@ Sat Nov 27 11:10:04 AM UTC 2021
 
     <div class="sent-center">
         <div class="jpsentence" lang="ja">
-            {{edit:furigana:SentKanji}}
-            {{^SentKanji}}
-                <nokana>{{edit:kanji:SentFurigana}}</nokana>
-                {{^SentFurigana}}<b>
-                    {{edit:furigana:VocabKanji}}
-                    {{^VocabKanji}}
-                        <nokana>{{edit:kanji:VocabFurigana}}</nokana>
-                    {{/VocabKanji}}
-                </b>{{/SentFurigana}}
-            {{/SentKanji}}
+            {{edit:furigana:SentKanji}} {{^SentKanji}}
+            <nokana>{{edit:kanji:SentFurigana}}</nokana>
+            {{^SentFurigana}}<b>
+                {{edit:furigana:VocabKanji}} {{^VocabKanji}}
+                <nokana>{{edit:kanji:VocabFurigana}}</nokana>
+                {{/VocabKanji}} </b
+            >{{/SentFurigana}} {{/SentKanji}}
         </div>
     </div>
-</div> <!-- /wrap -->
+</div>
+<!-- /wrap -->
 
 <script>
     /* Splits tags into separate divs */

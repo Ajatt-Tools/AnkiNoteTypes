@@ -89,14 +89,9 @@ Wed Apr 30 11:17:13 AM UTC 2025
                 {{/VocabKanji}}
             </div>
             <div class="definitions">
-                <span id="definitions-normal" style="display:inline;">
-                    {{edit:furigana:VocabDef}}
-                </span>
-                <span id="definitions-hint" style="display:none;">
-                    {{edit:hint:furigana:VocabDef}}
-                </span>
+                <span id="definitions-normal" style="display: inline"> {{edit:furigana:VocabDef}} </span>
+                <span id="definitions-hint" style="display: none"> {{edit:hint:furigana:VocabDef}} </span>
             </div>
-
         </section>
         {{/VocabDef}}
 
@@ -114,7 +109,7 @@ Wed Apr 30 11:17:13 AM UTC 2025
         <!-- Place images here -->
         <div id="tsc__backside_images"></div>
 
-        <hr>
+        <hr />
 
         <footer>
             <!-- Sentence links -->
@@ -185,7 +180,7 @@ Wed Apr 30 11:17:13 AM UTC 2025
                 Some users have reported that the difference method does not work on Anki on Windows.
                 */
                 console.log("Set.prototype.difference() is not available.");
-                return new Set([...all_tags].filter((elem) => !excluded_tags.has(elem)));
+                return new Set([...all_tags].filter(elem => !excluded_tags.has(elem)));
             }
         }
 
@@ -195,7 +190,7 @@ Wed Apr 30 11:17:13 AM UTC 2025
             if (!header) {
                 return;
             }
-            const tags_split = new Set(`{{Focus}} {{Tags}}`.split(" ").filter((word) => word.length > 0));
+            const tags_split = new Set(`{{Focus}} {{Tags}}`.split(" ").filter(word => word.length > 0));
 
             header.innerHTML = "";
 
@@ -299,12 +294,12 @@ Wed Apr 30 11:17:13 AM UTC 2025
             /* Press key_code to call callback */
             document.addEventListener(
                 "keydown",
-                (event) => {
+                event => {
                     if (event.code === key_code && typeof callback === "function") {
                         callback();
                     }
                 },
-                true
+                true,
             );
         }
 
@@ -389,7 +384,7 @@ Wed Apr 30 11:17:13 AM UTC 2025
         function setup_reveal_furigana_button_listener() {
             /* <button type="button" class="toggle_furigana_button">...</button> */
             for (const button of document.querySelectorAll(".toggle_furigana_button")) {
-                button.addEventListener("click", (event) => {
+                button.addEventListener("click", event => {
                     toggle_jp1k_furigana();
                 });
             }

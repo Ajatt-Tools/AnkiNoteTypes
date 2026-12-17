@@ -5,33 +5,31 @@ Modified by Aleksa Sarai <cyphar@cyphar.com>.
 -->
 
 <header>
-	{{#MorphManFocus}}
-		<div class="tags">{{MorphManFocus}}</div>
-	{{/MorphManFocus}}
-	{{#Tags}}
-		<div class="tags">{{Tags}}</div>
-	{{/Tags}}
+    {{#MorphManFocus}}
+    <div class="tags">{{MorphManFocus}}</div>
+    {{/MorphManFocus}} {{#Tags}}
+    <div class="tags">{{Tags}}</div>
+    {{/Tags}}
 </header>
 
 <div class="jpsentence" lang="ja">
-	{{morphHighlight:furigana:SentKanji}}
-	{{^SentKanji}}
-		<nokana>{{kanji:SentFurigana}}</nokana>
-	{{/SentKanji}}
+    {{morphHighlight:furigana:SentKanji}} {{^SentKanji}}
+    <nokana>{{kanji:SentFurigana}}</nokana>
+    {{/SentKanji}}
 </div>
 
-<div style="display:none;">
-	<div id="pitchnum_hidden">{{VocabPitchNum}}</div>
-	<div id="kanaword_hidden">{{kana:VocabFurigana}}</div>
+<div style="display: none">
+    <div id="pitchnum_hidden">{{VocabPitchNum}}</div>
+    <div id="kanaword_hidden">{{kana:VocabFurigana}}</div>
 </div>
 
 <script>
-	function boxTargetWord() {
-		for (const word of document.querySelectorAll(".jpsentence b, .jpsentence strong")) {
-			word.style["border"] = "1px";
-			word.style["border-style"] = "dotted";
-			word.style["border-color"] = "#9a9a9a9a";
-		}
-	}
-	document.addEventListener('DOMContentLoaded', boxTargetWord(), false);
+    function boxTargetWord() {
+        for (const word of document.querySelectorAll(".jpsentence b, .jpsentence strong")) {
+            word.style["border"] = "1px";
+            word.style["border-style"] = "dotted";
+            word.style["border-color"] = "#9a9a9a9a";
+        }
+    }
+    document.addEventListener("DOMContentLoaded", boxTargetWord(), false);
 </script>

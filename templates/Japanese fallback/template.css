@@ -25,7 +25,14 @@
 .card {
     background-color: #fffaf0;
     color: #2a1b0a;
-    font-family: "Noto Serif", "Noto Serif CJK JP", Yu Mincho, "Liberation Serif", "Times New Roman", Times, Georgia,
+    font-family:
+        "Noto Serif",
+        "Noto Serif CJK JP",
+        Yu Mincho,
+        "Liberation Serif",
+        "Times New Roman",
+        Times,
+        Georgia,
         Serif;
     font-size: 24px;
     text-align: left;
@@ -73,7 +80,8 @@ hr {
     border-top: 1px solid #c9bcbc;
 }
 
-b, strong {
+b,
+strong {
     font-weight: 600;
 }
 
@@ -361,30 +369,30 @@ ol {
 /* Night Mode */
 
 .nightMode.card {
-    color: #FFFFFF;
+    color: #ffffff;
     background-color: black;
 }
 
 .nightMode .wrap {
-    background-color: #2F2F31;
+    background-color: #2f2f31;
 }
 
 .nightMode .tags {
-    background-color: #FFFFFF;
-    color: #2F2F31;
+    background-color: #ffffff;
+    color: #2f2f31;
 }
 
 .nightMode a.replay-button svg path {
-    fill: #2F2F31;
+    fill: #2f2f31;
 }
 
 .nightMode a.replay-button svg circle {
-    fill: #FFFFFF;
+    fill: #ffffff;
 }
 
 .nightMode .replaybutton span svg {
-    fill: #2F2F31;
-    background: #FFFFFF;
+    fill: #2f2f31;
+    background: #ffffff;
 }
 
 .nightMode a {
@@ -405,13 +413,13 @@ ol {
 }
 
 .nightMode div.ensentence > a.hint {
-    color: #FFFFFF;
-    border: 1px solid #FFFFFF;
+    color: #ffffff;
+    border: 1px solid #ffffff;
 }
 
 .nightMode div.ensentence > a.hint:hover {
     color: gray;
-    background-color: rgba(0, 0, 0, 0.20);
+    background-color: rgba(0, 0, 0, 0.2);
 }
 
 /* Don't select furigana */
@@ -425,16 +433,19 @@ ol {
 #flip[data-line=""]::after {
     content: "";
 }
- 
-#flip[data-line]:hover span, .hover[data-line] span {
-    display:none;
+
+#flip[data-line]:hover span,
+.hover[data-line] span {
+    display: none;
 }
- 
-#flip[data-line=""]:hover span, .hover[data-line=""] span {
-    display:block;
+
+#flip[data-line=""]:hover span,
+.hover[data-line=""] span {
+    display: block;
 }
- 
-#flip:hover::before, .hover::before {
+
+#flip:hover::before,
+.hover::before {
     content: attr(data-line);
 }
 
@@ -452,6 +463,5 @@ ol {
 .fside .fallback {
     display: none;
 }
-
 
 /* Fallback config */

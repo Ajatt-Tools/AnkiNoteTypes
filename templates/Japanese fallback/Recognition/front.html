@@ -7,37 +7,35 @@ Sat Nov 27 11:10:04 AM UTC 2021
     <header>
         {{#MorphManFocus}}
         <div class="tags">{{MorphManFocus}}</div>
-        {{/MorphManFocus}}
-        {{#Tags}}
+        {{/MorphManFocus}} {{#Tags}}
         <div class="tags">{{Tags}}</div>
         {{/Tags}}
     </header>
 
-<div class="fallback" lang="ja" id='flip' data-line='{{SentKanji}}'><span>{{furigana:VocabKanji}}</span></div>
- 
-<script>
-  //handle html that anki may put into the sentence field
-  var s = document.getElementById("flip").dataset.line;
-  if (s.length > 0) {
-    s = s.replace(/<br>|<div>/ig, '\r\n');
-    s = s.replace(/<[^<]*>/ig, '');
-    document.getElementById("flip").dataset.line = s;
- 
-    //https://ankiweb.net/shared/info/1642550423
-    document.addEventListener("keyup", e=>{
-      if(e.shiftKey) {
-       if(document.getElementById("flip").classList.contains("hover"))
-         document.getElementById("flip").classList.remove("hover");
-       else
-         document.getElementById("flip").classList.add("hover");
-      }
-    });
-  }
-</script>
+    <div class="fallback" lang="ja" id="flip" data-line="{{SentKanji}}"><span>{{furigana:VocabKanji}}</span></div>
 
-</div> <!-- /wrap -->
+    <script>
+        //handle html that anki may put into the sentence field
+        var s = document.getElementById("flip").dataset.line;
+        if (s.length > 0) {
+            s = s.replace(/<br>|<div>/gi, "\r\n");
+            s = s.replace(/<[^<]*>/gi, "");
+            document.getElementById("flip").dataset.line = s;
 
-<div style="display:none;">
+            //https://ankiweb.net/shared/info/1642550423
+            document.addEventListener("keyup", e => {
+                if (e.shiftKey) {
+                    if (document.getElementById("flip").classList.contains("hover"))
+                        document.getElementById("flip").classList.remove("hover");
+                    else document.getElementById("flip").classList.add("hover");
+                }
+            });
+        }
+    </script>
+</div>
+<!-- /wrap -->
+
+<div style="display: none">
     <div id="pitchnum_hidden">{{VocabPitchNum}}</div>
     <div id="kanaword_hidden">{{kana:VocabFurigana}}</div>
 </div>

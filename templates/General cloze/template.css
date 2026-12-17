@@ -4,9 +4,25 @@
     margin: 0;
 }
 .card {
-    font-family: Noto Sans, Noto Sans CJK JP, Liberation Sans, Arial, Helvetica, Yu Gothic, Meiryo, Meiryo UI,
-        ヒラギノ角ゴ Pro W3, Hiragino Kaku Gothic Pro, IPAexGothic, IPAPGothic, IPAGothic, Osaka, ＭＳ Ｐゴシック,
-        MS PGothic, Sans, sans-serif;
+    font-family:
+        Noto Sans,
+        Noto Sans CJK JP,
+        Liberation Sans,
+        Arial,
+        Helvetica,
+        Yu Gothic,
+        Meiryo,
+        Meiryo UI,
+        ヒラギノ角ゴ Pro W3,
+        Hiragino Kaku Gothic Pro,
+        IPAexGothic,
+        IPAPGothic,
+        IPAGothic,
+        Osaka,
+        ＭＳ Ｐゴシック,
+        MS PGothic,
+        Sans,
+        sans-serif;
     font-size: 20px;
     text-align: left;
     background-color: #fffaf0;
@@ -43,7 +59,10 @@
     text-align: center;
     color: gray;
     font-size: 12px;
-    font-family: Noto Serif, Liberation Serif, Serif;
+    font-family:
+        Noto Serif,
+        Liberation Serif,
+        Serif;
 }
 #q > div,
 #a > div:not(:last-child) {

@@ -1,27 +1,27 @@
 @charset "utf-8";
 
 @media screen and (min-width: 900px) {
+    /* Limit font loading to wide screens to avoid performance hits on mobile. */
+    @font-face {
+        font-family: "KanjiStrokeOrders";
+        src: local("KanjiStrokeOrders"), url("_kso.ttf");
+    }
 
-/* Limit font loading to wide screens to avoid performance hits on mobile. */
-@font-face {
-    font-family: "KanjiStrokeOrders";
-    src: local("KanjiStrokeOrders"), url("_kso.ttf");
-}
+    @font-face {
+        font-family: "Yu Mincho";
+        src: local("Yu Mincho"), local("游明朝"), url("_yumin.ttf");
+    }
 
-@font-face {
-    font-family: "Yu Mincho";
-    src: local("Yu Mincho"), local("游明朝"), url("_yumin.ttf");
-}
+    @font-face {
+        font-family: "Yu Mincho";
+        src: local("Yu Mincho Demibold"), local("游明朝 Demibold"), url("_yumindb.ttf");
+        font-weight: 600;
+    }
 
-@font-face {
-    font-family: "Yu Mincho";
-    src: local("Yu Mincho Demibold"), local("游明朝 Demibold"), url("_yumindb.ttf");
-    font-weight: 600;
-}
-
-b, strong {
-    font-weight: 600;
-}
+    b,
+    strong {
+        font-weight: 600;
+    }
 }
 
 * {
@@ -32,8 +32,16 @@ b, strong {
 
 .card {
     background-color: #fffaf0;
-    color: #2E2E30;
-    font-family: "Noto Serif", "Noto Serif CJK JP", Yu Mincho, "Liberation Serif", "Times New Roman", Times, Georgia, Serif;
+    color: #2e2e30;
+    font-family:
+        "Noto Serif",
+        "Noto Serif CJK JP",
+        Yu Mincho,
+        "Liberation Serif",
+        "Times New Roman",
+        Times,
+        Georgia,
+        Serif;
     font-size: 20px;
     text-align: left;
     line-height: 1.35;
@@ -53,29 +61,29 @@ b, strong {
 }
 
 @media screen and (min-width: 820px) {
-.card {
-    background-color: #e5d7c9;
-    display: flex;
-    justify-content: center;
-}
+    .card {
+        background-color: #e5d7c9;
+        display: flex;
+        justify-content: center;
+    }
 
-.wrap {
-    width: 800px;
-    padding: 0 5px 0;
-    background-color: #fffaf0;
-}
+    .wrap {
+        width: 800px;
+        padding: 0 5px 0;
+        background-color: #fffaf0;
+    }
 
-.wrap .wrap {
-    width: auto;
-    padding: 0;
-    min-height: 0;
-    border: 0;
-}
+    .wrap .wrap {
+        width: auto;
+        padding: 0;
+        min-height: 0;
+        border: 0;
+    }
 }
 
 .nightMode.card {
-    color: #DDDDDD;
-    background-color: #2E2E30;
+    color: #dddddd;
+    background-color: #2e2e30;
 }
 
 .nightMode .wrap {
@@ -140,7 +148,7 @@ header .notes {
     border-radius: 0px 0px 3px 3px;
 }
 
-header>div:not(:last-child) {
+header > div:not(:last-child) {
     margin-right: 3px;
 }
 
@@ -166,9 +174,9 @@ header>div:not(:last-child) {
 }
 
 .jpsentence br {
-content: "";
-display: block;
-padding: 0px 0;
+    content: "";
+    display: block;
+    padding: 0px 0;
 }
 
 .nightMode .jpsentence b,
@@ -223,15 +231,15 @@ div.ensentence > a.hint {
 }
 
 div.ensentence > a.hint:hover {
-    color: #AAA;
+    color: #aaa;
 }
 
-.nightMode div.ensentence>a.hint {
+.nightMode div.ensentence > a.hint {
     color: Gray;
     background-color: rgba(0, 0, 0, 0.15);
 }
 
-.nightMode div.ensentence>a.hint:hover {
+.nightMode div.ensentence > a.hint:hover {
     color: DarkGray;
 }
 
@@ -241,7 +249,7 @@ div.ensentence > a.hint:hover {
     font-family: "Noto Sans", "Noto Sans CJK JP", "Liberation Sans", Arial, Sans, sans-serif;
     text-align: center;
     display: inline-block;
-    background-color: #2E2E30;
+    background-color: #2e2e30;
     color: #fffaf0;
     padding: 1px 3px;
     margin: 0px;
@@ -255,8 +263,8 @@ div.ensentence > a.hint:hover {
 }
 
 .nightMode .tags {
-    background-color: #DDDDDD;
-    color: #2F2F31;
+    background-color: #dddddd;
+    color: #2f2f31;
 }
 
 /* AnkiDroid replay button */
@@ -274,7 +282,7 @@ div.ensentence > a.hint:hover {
 
 .replaybutton span svg {
     fill: #fffaf0;
-    background: #2E2E30;
+    background: #2e2e30;
     border-radius: 3px;
     vertical-align: top;
     min-width: 16px;
@@ -300,20 +308,20 @@ a.replay-button svg path {
 }
 
 a.replay-button svg circle {
-    fill: #2E2E30;
+    fill: #2e2e30;
 }
 
 .nightMode a.replay-button svg path {
-    fill: #2E2E30;
+    fill: #2e2e30;
 }
 
 .nightMode a.replay-button svg circle {
-    fill: #DDDDDD;
+    fill: #dddddd;
 }
 
 .nightMode .replaybutton span svg {
-    fill: #2F2F31;
-    background: #FFFFFF;
+    fill: #2f2f31;
+    background: #ffffff;
 }
 
 /* Footer and links */
@@ -323,19 +331,19 @@ footer {
     text-align: center;
 }
 
-footer>a {
+footer > a {
     text-decoration: none;
 }
 
-footer>a:after {
+footer > a:after {
     content: "·";
     color: brown;
     display: inline-block;
     width: 0px;
-    padding: 2px
+    padding: 2px;
 }
 
-footer>a:last-child:after {
+footer > a:last-child:after {
     content: "";
     width: 0;
 }
@@ -364,7 +372,7 @@ footer>a:last-child:after {
     display: none;
 }
 
-.vocab>.tags {
+.vocab > .tags {
     vertical-align: top;
 }
 
@@ -372,7 +380,7 @@ footer>a:last-child:after {
     color: #aaa;
 }
 
-.notes>.tags {
+.notes > .tags {
     vertical-align: bottom;
 }
 
@@ -456,7 +464,7 @@ footer>a:last-child:after {
 }
 
 .definition a.hint:hover {
-    color: #AAA;
+    color: #aaa;
 }
 
 .nightMode .definition a.hint {
@@ -481,7 +489,8 @@ footer>a:last-child:after {
     grid-auto-columns: minmax(100px, 1fr);
     grid-auto-rows: minmax(100px, auto);
 }
-.images br, .images > * {
+.images br,
+.images > * {
     display: none;
 }
 
@@ -491,20 +500,20 @@ footer>a:last-child:after {
     max-width: 100%;
     max-height: 95vh;
 }
-.images img:nth-child(3n+1) {
-  grid-column: 1;
+.images img:nth-child(3n + 1) {
+    grid-column: 1;
 }
-.images img:nth-child(3n+2) {
-  grid-column: 1;
+.images img:nth-child(3n + 2) {
+    grid-column: 1;
 }
-.images img:nth-child(3n+3) {
-  grid-column: 2;
+.images img:nth-child(3n + 3) {
+    grid-column: 2;
 }
-.images img:nth-child(3n+4) {
-  grid-column: 2;
+.images img:nth-child(3n + 4) {
+    grid-column: 2;
 }
 
-.nightMode .images>img {
+.nightMode .images > img {
     filter: sepia(0%);
 }
 
@@ -533,20 +542,20 @@ ol {
 
 ul li,
 ol li {
-    margin-bottom: .5em;
+    margin-bottom: 0.5em;
 }
 
 /* Fix for Yomichan pitch accents */
 
-.vocab ol>li {
+.vocab ol > li {
     display: inline;
 }
 
-.vocab ol>li:after {
+.vocab ol > li:after {
     content: "・";
 }
 
-.vocab ol>li:last-child:after {
+.vocab ol > li:last-child:after {
     content: "";
 }
 
@@ -557,7 +566,7 @@ ol li {
     -moz-user-select: -moz-none;
     -khtml-user-select: none;
     -webkit-user-select: none;
-    -o-user-select: none; 
+    -o-user-select: none;
 }
 
 .jpword ruby rt {
@@ -586,7 +595,7 @@ ol li {
     margin: 20px 0;
 }
 .hide-label {
-    background: #F0EBE2;
+    background: #f0ebe2;
     color: #555;
     border-radius: 3px;
     padding: 2px 8px;
@@ -603,7 +612,7 @@ ol li {
     display: none;
 }
 .hide-btn:checked ~ .hide-label {
-    background: #F0EBE2;
+    background: #f0ebe2;
     color: #aaa;
 }
 .hide-btn ~ div.jpsentence {
